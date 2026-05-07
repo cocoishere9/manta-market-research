@@ -1,5 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const {
   validateEmail,
@@ -11,6 +13,48 @@ const {
   getPhonePositions,
   getModeDetails,
 } = require("./manta-landing-interactions.js");
+
+function pngHasAlpha(file) {
+  const data = fs.readFileSync(file);
+  assert.equal(data.toString("ascii", 1, 4), "PNG");
+
+  const colorType = data[25];
+  return colorType === 4 || colorType === 6 || data.includes(Buffer.from("tRNS"));
+}
+
+test("landing nav brand uses the transparent dark logo asset", () => {
+  const transparentLogo = path.join(
+    __dirname,
+    "..",
+    "..",
+    "output",
+    "logo",
+    "manta-abstract-motion-option3-dark-transparent.png",
+  );
+  const pages = [
+    {
+      file: path.join(__dirname, "..", "..", "index.html"),
+      src: "./output/logo/manta-abstract-motion-option3-dark-transparent.png",
+    },
+    {
+      file: path.join(__dirname, "manta-landing-static.html"),
+      src: "../../output/logo/manta-abstract-motion-option3-dark-transparent.png",
+    },
+  ];
+
+  assert.equal(pngHasAlpha(transparentLogo), true);
+
+  for (const page of pages) {
+    const html = fs.readFileSync(page.file, "utf8");
+    const expectedLogo = `<div class="brand"><img class="brand-logo" src="${page.src}" alt="Manta Robotics" /></div>`;
+    const brandLogoRule = html.match(/\.brand-logo\s*{([^}]*)}/);
+
+    assert.ok(brandLogoRule);
+    assert.match(brandLogoRule[1], /object-fit:\s*contain/);
+    assert.doesNotMatch(brandLogoRule[1], /background|border-radius|box-shadow/);
+    assert.match(html, new RegExp(expectedLogo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+});
 
 test("validateEmail accepts normal addresses and trims whitespace", () => {
   assert.equal(validateEmail(" swimmer@example.com "), true);
