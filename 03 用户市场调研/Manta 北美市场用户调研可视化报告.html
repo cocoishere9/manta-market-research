@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manta 北美市场用户调研可视化报告</title>
+  <style>
+    :root {
+      --navy: #003366;
+      --navy-2: #0b4a7a;
+      --blue: #4472c4;
+      --light-blue: #dbe7f7;
+      --orange: #ed7d31;
+      --green: #70ad47;
+      --slate: #1a1a2e;
+      --muted: #666680;
+      --line: #d6d6d6;
+      --panel: #ffffff;
+      --soft: #f4f6f9;
+      --soft-2: #f8f9fb;
+      --ink: #1f2937;
+      --danger: #c84c31;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #ffffff;
+      font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.48;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 34px 56px 28px;
+      border-bottom: 6px solid #8fb7dd;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #bcd1e6;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.18;
+      letter-spacing: 0;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      color: #d9e5f1;
+      max-width: 1040px;
+      font-size: 16px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      background: #275a86;
+      padding: 1px;
+    }
+
+    .kpi {
+      background: var(--navy);
+      color: #fff;
+      padding: 22px 28px;
+      min-height: 124px;
+    }
+
+    .kpi-value {
+      display: block;
+      font-size: 35px;
+      line-height: 1;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .kpi-label {
+      display: block;
+      margin-top: 10px;
+      color: #cbdced;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 38px 38px 56px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .takeaway {
+      background: var(--soft);
+      border-left: 5px solid var(--navy);
+      padding: 20px 24px;
+    }
+
+    .takeaway .label {
+      color: var(--navy);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .takeaway p {
+      margin: 0;
+      font-size: 17px;
+      color: var(--slate);
+    }
+
+    .note-card {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      padding: 20px 22px;
+    }
+
+    .note-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--slate);
+    }
+
+    .note-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .exhibit {
+      border-top: 1px solid #b8c2cf;
+      padding: 30px 0 36px;
+    }
+
+    .exhibit-head {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .exhibit-id {
+      color: var(--navy);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding-top: 7px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--slate);
+      font-size: 25px;
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+
+    .section-subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 900px;
+    }
+
+    .chart-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .chart-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .chart-title h3 {
+      margin: 0;
+      color: var(--slate);
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      display: inline-block;
+    }
+
+    .source {
+      margin: 10px 0 0;
+      color: #737386;
+      font-size: 11px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-table th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 9px 10px;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    .mini-table td {
+      border-bottom: 1px solid #e6e8eb;
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+
+    .mini-table tr:nth-child(even) td {
+      background: var(--soft-2);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid #b7c7d9;
+      color: var(--navy);
+      background: #eef4fb;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .insight-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .insight {
+      border-left: 4px solid var(--blue);
+      background: var(--soft);
+      padding: 14px 16px;
+    }
+
+    .insight strong {
+      display: block;
+      color: var(--slate);
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .insight span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .theme {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 16px;
+      min-height: 128px;
+    }
+
+    .theme h3 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .theme p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer {
+      background: var(--navy);
+      color: #cbdced;
+      padding: 24px 56px;
+      font-size: 12px;
+    }
+
+    svg {
+      width: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-text {
+      fill: #303346;
+      font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+    }
+
+    .axis-text {
+      fill: #666680;
+      font-size: 11px;
+    }
+
+    .value-text {
+      fill: #1a1a2e;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        padding: 28px 22px 24px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .kpi-strip,
+      .summary-grid,
+      .grid-2,
+      .grid-3,
+      .insight-row,
+      .theme-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 28px 18px 42px;
+      }
+
+      .exhibit-head {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .chart-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .topbar,
+      .kpi-strip,
+      .exhibit,
+      .summary-grid {
+        break-inside: avoid;
+      }
+
+      .exhibit {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <p class="eyebrow">Manta Survey Analytics</p>
+    <h1>Manta 北美市场用户调研可视化报告</h1>
+    <p class="subtitle">两份 SurveyMonkey 明细数据合并分析。报告聚焦 Open Water 与非 Open Water 用户差异、痛点排序、No.1 痛点、试用意愿和价格接受度。</p>
+  </header>
+
+  <section class="kpi-strip" aria-label="关键指标">
+    <div class="kpi">
+      <span class="kpi-value">187</span>
+      <span class="kpi-label">核心有效样本</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-value">84 / 103</span>
+      <span class="kpi-label">Open Water / 非 Open Water</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-value">76.2%</span>
+      <span class="kpi-label">Open Water 用户选择安全/应急痛点</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-value">47.6%</span>
+      <span class="kpi-label">Open Water 用户试用意愿 4-5 分</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-value">46.4%</span>
+      <span class="kpi-label">Open Water 用户可接受 $300+</span>
+    </div>
+  </section>
+
+  <main>
+    <section class="summary-grid">
+      <div class="takeaway">
+        <div class="label">Executive takeaway</div>
+        <p>Open Water 用户不是泛水上用户的子集噪声，而是更高频、更装备化、更愿意尝试、价格接受度更高的核心分析对象。所有指标都应至少拆成 Open Water 与非 Open Water 两列来看。</p>
+      </div>
+      <div class="note-card">
+        <h3>口径说明</h3>
+        <p>第二份问卷新增「孤独/无聊」痛点和明确的 No.1 痛点类别。因此 No.1 痛点只用第二份 N=90 分析；孤独/无聊作为新增观察项单独呈现。</p>
+      </div>
+    </section>
+
+    <section class="exhibit">
+      <div class="exhibit-head">
+        <div class="exhibit-id">Exhibit 1</div>
+        <div>
+          <h2>Open Water 用户在活跃度、装备使用、试用意愿和价格接受度上显著更强</h2>
+          <p class="section-subtitle">核心指标对比显示，Open Water 用户更接近可深挖的核心样本，而非 Open Water 用户价格敏感且不确定性更高。</p>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">
+          <h3>Open Water vs 非 Open Water 核心指标，%</h3>
+          <div class="legend">
+            <span><i class="swatch" style="background:#003366"></i>Open Water</span>
+            <span><i class="swatch" style="background:#ed7d31"></i>非 Open Water</span>
+          </div>
+        </div>
+        <div id="groupCoreChart"></div>
+        <p class="source">Source: Manta Open Water Swimming Survey, N=187. 每周多次下水、装备使用、试用意愿和价格接受度均按组内样本数计算。</p>
+      </div>
+      <div class="insight-row">
+        <div class="insight"><strong>活跃度差异</strong><span>Open Water 用户每周多次下水占比为 35.7%，非 Open Water 只有 13.6%。</span></div>
+        <div class="insight"><strong>装备化差异</strong><span>Open Water 用户使用具体装备占比 82.1%，非 Open Water 为 50.5%。</span></div>
+        <div class="insight"><strong>价格差异</strong><span>Open Water 用户可接受 $300+ 占比 46.4%，非 Open Water 仅 8.7%。</span></div>
+      </div>
+    </section>
+
+    <section class="exhibit">
+      <div class="exhibit-head">
+        <div class="exhibit-id">Exhibit 2</div>
+        <div>
+          <h2>安全/应急是最普遍痛点，但 Open Water 用户的方向/路线和拍摄/记录也明显抬升</h2>
+          <p class="section-subtitle">痛点按两份问卷共同字段合并，方向/路线与安全/应急保持拆分。</p>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">
+          <h3>痛点类别选择率，%</h3>
+          <div class="legend">
+            <span><i class="swatch" style="background:#4472c4"></i>全样本</span>
+            <span><i class="swatch" style="background:#003366"></i>Open Water</span>
+            <span><i class="swatch" style="background:#ed7d31"></i>非 Open Water</span>
+          </div>
+        </div>
+        <div id="painCategoryChart"></div>
+        <p class="source">Source: Manta Open Water Swimming Survey, N=187. 多选题，百分比为选择该痛点类别的人数 / 组内有效样本数。</p>
+      </div>
+      <div class="grid-2">
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>Open Water 痛点 Top 5</h3>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>排名</th><th>痛点</th><th class="num">选择率</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>安全/应急</td><td class="num">76.2%</td></tr>
+              <tr><td>2</td><td>方向/路线</td><td class="num">34.5%</td></tr>
+              <tr><td>2</td><td>拍摄/记录</td><td class="num">34.5%</td></tr>
+              <tr><td>4</td><td>体力/疲劳</td><td class="num">27.4%</td></tr>
+              <tr><td>5</td><td>训练/数据反馈</td><td class="num">16.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>非 Open Water 痛点 Top 5</h3>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>排名</th><th>痛点</th><th class="num">选择率</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>安全/应急</td><td class="num">52.4%</td></tr>
+              <tr><td>2</td><td>体力/疲劳</td><td class="num">30.1%</td></tr>
+              <tr><td>3</td><td>其他</td><td class="num">13.6%</td></tr>
+              <tr><td>4</td><td>方向/路线</td><td class="num">11.7%</td></tr>
+              <tr><td>5</td><td>拍摄/记录</td><td class="num">10.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="exhibit">
+      <div class="exhibit-head">
+        <div class="exhibit-id">Exhibit 3</div>
+        <div>
+          <h2>No.1 痛点中安全仍居首，方向/路线在 Open Water 用户里更有区分度</h2>
+          <p class="section-subtitle">No.1 痛点类别仅第二份问卷记录，因此本页分母为第二份核心有效样本 N=90。</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>No.1 痛点类别，第二份全样本，%</h3>
+            <span class="pill">N=90</span>
+          </div>
+          <div id="no1OverallChart"></div>
+          <p class="source">Source: Copy of Manta Open Water Swimming Survey, N=90.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>Open Water vs 非 Open Water 的 No.1 痛点，%</h3>
+            <div class="legend">
+              <span><i class="swatch" style="background:#003366"></i>Open Water</span>
+              <span><i class="swatch" style="background:#ed7d31"></i>非 Open Water</span>
+            </div>
+          </div>
+          <div id="no1GroupChart"></div>
+          <p class="source">Source: Copy of Manta Open Water Swimming Survey, Open Water N=42, 非 Open Water N=48.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="exhibit">
+      <div class="exhibit-head">
+        <div class="exhibit-id">Exhibit 4</div>
+        <div>
+          <h2>Open Water 用户试用意愿和价格接受度同步更高</h2>
+          <p class="section-subtitle">试用意愿是 0-5 分；价格接受度按用户选择的价格区间统计。</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>试用意愿分布，人数</h3>
+            <div class="legend">
+              <span><i class="swatch" style="background:#003366"></i>Open Water</span>
+              <span><i class="swatch" style="background:#ed7d31"></i>非 Open Water</span>
+            </div>
+          </div>
+          <div id="trialDistributionChart"></div>
+          <p class="source">Source: Manta Open Water Swimming Survey, N=187.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">
+            <h3>价格接受区间，%</h3>
+            <div class="legend">
+              <span><i class="swatch" style="background:#003366"></i>Open Water</span>
+              <span><i class="swatch" style="background:#ed7d31"></i>非 Open Water</span>
+            </div>
+          </div>
+          <div id="priceDistributionChart"></div>
+          <p class="source">Source: Manta Open Water Swimming Survey, N=187.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="exhibit">
+      <div class="exhibit-head">
+        <div class="exhibit-id">Exhibit 5</div>
+        <div>
+          <h2>安全最普遍，但方向/路线、拍摄/记录和训练/数据反馈更容易对应高意愿和高价格</h2>
+          <p class="section-subtitle">横轴为试用均值，纵轴为可接受 $300+ 占比，气泡大小代表该痛点类别样本数。</p>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">
+          <h3>痛点类别 × 试用意愿 × 价格接受度</h3>
+          <div class="legend">
+            <span><i class="swatch" style="background:#003366"></i>更高支付接受</span>
+            <span><i class="swatch" style="background:#70ad47"></i>更高试用意愿</span>
+            <span><i class="swatch" style="background:#ed7d31"></i>低价格转化</span>
+          </div>
+        </div>
+        <div id="painScatterChart"></div>
+        <p class="source">Source: Manta Open Water Swimming Survey, N=187. 训练/数据反馈样本数为 18，需谨慎解释。</p>
+      </div>
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th>痛点类别</th>
+            <th class="num">样本数</th>
+            <th class="num">试用均值</th>
+            <th class="num">试用 4-5 分</th>
+            <th class="num">可接受 $300+</th>
+            <th class="num">可接受 $500+</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>训练/数据反馈</td><td class="num">18</td><td class="num">4.06</td><td class="num">66.7%</td><td class="num">61.1%</td><td class="num">38.9%</td></tr>
+          <tr><td>方向/路线</td><td class="num">41</td><td class="num">3.73</td><td class="num">65.9%</td><td class="num">53.7%</td><td class="num">36.6%</td></tr>
+          <tr><td>拍摄/记录</td><td class="num">40</td><td class="num">3.58</td><td class="num">52.5%</td><td class="num">55.0%</td><td class="num">32.5%</td></tr>
+          <tr><td>安全/应急</td><td class="num">118</td><td class="num">3.11</td><td class="num">43.2%</td><td class="num">32.2%</td><td class="num">18.6%</td></tr>
+          <tr><td>体力/疲劳</td><td class="num">54</td><td class="num">3.11</td><td class="num">37.0%</td><td class="num">14.8%</td><td class="num">5.6%</td></tr>
+          <tr><td>装备负担/便利性</td><td class="num">19</td><td class="num">2.79</td><td class="num">31.6%</td><td class="num">15.8%</td><td class="num">15.8%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="exhibit">
+      <div class="exhibit-head">
+        <div class="exhibit-id">Exhibit 6</div>
+        <div>
+          <h2>开放题显示用户常用同伴、自我限制和现有设备来处理痛点</h2>
+          <p class="section-subtitle">开放题噪声较高，本页只保留可解释的主题和典型表达，作为定性参考。</p>
+        </div>
+      </div>
+      <div class="theme-grid">
+        <div class="theme"><h3>依赖同伴/现场人员</h3><p>典型表达：partner up、swim with a buddy、have someone with me、stay in a group。</p></div>
+        <div class="theme"><h3>自我限制/避开风险</h3><p>典型表达：不游太远、靠近岸边、缩短游泳时间。这类回答说明部分痛点被回避而不是被解决。</p></div>
+        <div class="theme"><h3>使用现有设备</h3><p>典型表达：watch、take my phone、防水手机袋、GoPro、GPS。用户已有替代工具，但覆盖并不完整。</p></div>
+        <div class="theme"><h3>安全联络期待</h3><p>典型表达：emergency call button、emergency contact、emergency signaling、lights、sound alert。</p></div>
+        <div class="theme"><h3>易用性和可靠性</h3><p>典型表达：easy to use、user friendly、not complicated、is it reliable enough to work。</p></div>
+        <div class="theme"><h3>价格/门槛</h3><p>典型表达：fair price、out of my price range。价格敏感在非 Open Water 用户中更明显。</p></div>
+      </div>
+    </section>
+
+    <section class="exhibit">
+      <div class="exhibit-head">
+        <div class="exhibit-id">Summary</div>
+        <div>
+          <h2>汇报结论：核心用户差异明确，痛点普遍性和支付意愿不能混为一谈</h2>
+          <p class="section-subtitle">本页仅总结数据结论，不延展到产品功能优先级或 Kickstarter 文案。</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="takeaway">
+          <div class="label">Finding 1</div>
+          <p>Open Water 用户更高频、更装备化、更愿意尝试，且价格接受度显著更高。</p>
+        </div>
+        <div class="takeaway">
+          <div class="label">Finding 2</div>
+          <p>安全/应急是最普遍痛点，但方向/路线、拍摄/记录和训练/数据反馈更容易对应高意愿和高价格。</p>
+        </div>
+        <div class="takeaway">
+          <div class="label">Finding 3</div>
+          <p>第二份新增的孤独/无聊更偏非 Open Water 用户，需要后续问卷保持同字段后再验证。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Manta 北美市场用户调研可视化报告 · 数据来源：Manta Open Water Swimming Survey.xlsx 与 Copy of Manta Open Water Swimming Survey.xlsx · 生成日期：2026-05-14
+  </footer>
+
+  <script>
+    const COLORS = {
+      navy: "#003366",
+      blue: "#4472c4",
+      orange: "#ed7d31",
+      green: "#70ad47",
+      gray: "#a5b4c8",
+      red: "#c84c31",
+      line: "#d6d6d6",
+      text: "#1a1a2e",
+      muted: "#666680"
+    };
+
+    function fmtPct(v) {
+      return `${Number(v).toFixed(1)}%`;
+    }
+
+    function createSvg(width, height) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.setAttribute("role", "img");
+      return svg;
+    }
+
+    function text(svg, x, y, value, cls = "chart-text", anchor = "start") {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      node.setAttribute("x", x);
+      node.setAttribute("y", y);
+      node.setAttribute("class", cls);
+      node.setAttribute("text-anchor", anchor);
+      node.textContent = value;
+      svg.appendChild(node);
+      return node;
+    }
+
+    function rect(svg, x, y, w, h, fill, radius = 0) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      node.setAttribute("x", x);
+      node.setAttribute("y", y);
+      node.setAttribute("width", Math.max(0, w));
+      node.setAttribute("height", Math.max(0, h));
+      node.setAttribute("fill", fill);
+      if (radius) {
+        node.setAttribute("rx", radius);
+        node.setAttribute("ry", radius);
+      }
+      svg.appendChild(node);
+      return node;
+    }
+
+    function line(svg, x1, y1, x2, y2, stroke = COLORS.line, width = 1) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      node.setAttribute("x1", x1);
+      node.setAttribute("y1", y1);
+      node.setAttribute("x2", x2);
+      node.setAttribute("y2", y2);
+      node.setAttribute("stroke", stroke);
+      node.setAttribute("stroke-width", width);
+      svg.appendChild(node);
+      return node;
+    }
+
+    function circle(svg, cx, cy, r, fill, opacity = 0.9) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      node.setAttribute("cx", cx);
+      node.setAttribute("cy", cy);
+      node.setAttribute("r", r);
+      node.setAttribute("fill", fill);
+      node.setAttribute("fill-opacity", opacity);
+      node.setAttribute("stroke", "#ffffff");
+      node.setAttribute("stroke-width", "2");
+      svg.appendChild(node);
+      return node;
+    }
+
+    function renderGroupedVertical(containerId, categories, series, options = {}) {
+      const container = document.getElementById(containerId);
+      const width = options.width || 920;
+      const height = options.height || 360;
+      const margin = { top: 26, right: 28, bottom: 72, left: 54 };
+      const svg = createSvg(width, height);
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+      const maxVal = options.max || Math.max(...series.flatMap(s => s.values)) * 1.15;
+      const ticks = options.ticks || (maxVal <= 35 ? [0, 10, 20, 30] : maxVal <= 65 ? [0, 20, 40, 60] : [0, 25, 50, 75, 100]);
+      const tickFormatter = options.tickFormatter || (v => `${v}%`);
+      const valueFormatter = options.valueFormatter || fmtPct;
+      const groupW = plotW / categories.length;
+      const barGap = 4;
+      const barW = Math.min(32, (groupW - 18) / series.length - barGap);
+
+      ticks.forEach(tick => {
+        const y = margin.top + plotH - (tick / maxVal) * plotH;
+        line(svg, margin.left, y, width - margin.right, y, tick === 0 ? "#9fa9b5" : "#e4e7eb", tick === 0 ? 1.2 : 1);
+        text(svg, margin.left - 8, y + 4, tickFormatter(tick), "axis-text", "end");
+      });
+
+      categories.forEach((cat, i) => {
+        const cx = margin.left + i * groupW + groupW / 2;
+        series.forEach((s, j) => {
+          const value = s.values[i];
+          const h = (value / maxVal) * plotH;
+          const x = cx - ((series.length * barW + (series.length - 1) * barGap) / 2) + j * (barW + barGap);
+          const y = margin.top + plotH - h;
+          rect(svg, x, y, barW, h, s.color);
+          if (value >= (options.labelThreshold || 0)) {
+            text(svg, x + barW / 2, y - 6, valueFormatter(value), "value-text", "middle");
+          }
+        });
+        const label = cat.split("|");
+        label.forEach((part, idx) => text(svg, cx, margin.top + plotH + 24 + idx * 15, part, "axis-text", "middle"));
+      });
+
+      container.innerHTML = "";
+      container.appendChild(svg);
+    }
+
+    function renderHorizontalGrouped(containerId, categories, series, options = {}) {
+      const container = document.getElementById(containerId);
+      const width = options.width || 920;
+      const height = options.height || Math.max(360, categories.length * 54 + 76);
+      const margin = { top: 18, right: 50, bottom: 34, left: options.left || 158 };
+      const svg = createSvg(width, height);
+      const plotW = width - margin.left - margin.right;
+      const rowH = (height - margin.top - margin.bottom) / categories.length;
+      const barH = Math.min(13, (rowH - 10) / series.length);
+      const maxVal = options.max || Math.max(...series.flatMap(s => s.values)) * 1.15;
+
+      [0, 25, 50, 75, 100].forEach(tick => {
+        const x = margin.left + (tick / maxVal) * plotW;
+        line(svg, x, margin.top - 6, x, height - margin.bottom, "#e7e9ed", 1);
+        text(svg, x, height - 10, `${tick}%`, "axis-text", "middle");
+      });
+
+      categories.forEach((cat, i) => {
+        const yMid = margin.top + i * rowH + rowH / 2;
+        text(svg, margin.left - 12, yMid + 4, cat, "chart-text", "end");
+        series.forEach((s, j) => {
+          const value = s.values[i];
+          const w = (value / maxVal) * plotW;
+          const y = yMid - ((series.length * barH + (series.length - 1) * 4) / 2) + j * (barH + 4);
+          rect(svg, margin.left, y, w, barH, s.color);
+          text(svg, margin.left + w + 7, y + barH - 2, fmtPct(value), "value-text", "start");
+        });
+      });
+
+      container.innerHTML = "";
+      container.appendChild(svg);
+    }
+
+    function renderHorizontalSingle(containerId, data, options = {}) {
+      const container = document.getElementById(containerId);
+      const width = options.width || 540;
+      const height = options.height || Math.max(320, data.length * 40 + 48);
+      const margin = { top: 10, right: 50, bottom: 30, left: options.left || 138 };
+      const svg = createSvg(width, height);
+      const plotW = width - margin.left - margin.right;
+      const rowH = (height - margin.top - margin.bottom) / data.length;
+      const maxVal = options.max || Math.max(...data.map(d => d.value)) * 1.25;
+
+      [0, 20, 40, 60].forEach(tick => {
+        const x = margin.left + (tick / maxVal) * plotW;
+        line(svg, x, margin.top, x, height - margin.bottom, "#e7e9ed", 1);
+        text(svg, x, height - 8, `${tick}%`, "axis-text", "middle");
+      });
+
+      data.forEach((d, i) => {
+        const y = margin.top + i * rowH + 7;
+        const w = (d.value / maxVal) * plotW;
+        text(svg, margin.left - 12, y + 15, d.label, "chart-text", "end");
+        rect(svg, margin.left, y, w, 18, d.color || COLORS.blue);
+        text(svg, margin.left + w + 7, y + 14, fmtPct(d.value), "value-text", "start");
+      });
+
+      container.innerHTML = "";
+      container.appendChild(svg);
+    }
+
+    function renderScatter(containerId, data) {
+      const container = document.getElementById(containerId);
+      const width = 980;
+      const height = 460;
+      const margin = { top: 30, right: 34, bottom: 60, left: 68 };
+      const svg = createSvg(width, height);
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+      const xMin = 2.4;
+      const xMax = 4.3;
+      const yMin = 0;
+      const yMax = 70;
+      const xScale = v => margin.left + ((v - xMin) / (xMax - xMin)) * plotW;
+      const yScale = v => margin.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+      [2.5, 3.0, 3.5, 4.0].forEach(tick => {
+        const x = xScale(tick);
+        line(svg, x, margin.top, x, margin.top + plotH, "#e8ebef", 1);
+        text(svg, x, height - 26, tick.toFixed(1), "axis-text", "middle");
+      });
+      [0, 20, 40, 60].forEach(tick => {
+        const y = yScale(tick);
+        line(svg, margin.left, y, width - margin.right, y, "#e8ebef", 1);
+        text(svg, margin.left - 10, y + 4, `${tick}%`, "axis-text", "end");
+      });
+
+      text(svg, margin.left + plotW / 2, height - 5, "试用意愿均值（0-5）", "axis-text", "middle");
+      text(svg, 16, margin.top + plotH / 2, "可接受 $300+ 占比", "axis-text", "middle").setAttribute("transform", `rotate(-90 16 ${margin.top + plotH / 2})`);
+
+      line(svg, xScale(3.2), margin.top, xScale(3.2), margin.top + plotH, "#b7c2d0", 1.2);
+      line(svg, margin.left, yScale(30), width - margin.right, yScale(30), "#b7c2d0", 1.2);
+
+      data.forEach(d => {
+        const x = xScale(d.trial);
+        const y = yScale(d.price300);
+        const r = 8 + Math.sqrt(d.n) * 1.8;
+        circle(svg, x, y, r, d.color, 0.86);
+        text(svg, x, y - r - 8, d.label, "value-text", "middle");
+        text(svg, x, y + 4, String(d.n), "chart-text", "middle").setAttribute("fill", "#ffffff");
+      });
+
+      container.innerHTML = "";
+      container.appendChild(svg);
+    }
+
+    const coreCategories = ["每周多次|下水", "使用具体|装备", "试用意愿|4-5分", "可接受|$300+", "可接受|$500+", "愿意|访谈"];
+    renderGroupedVertical("groupCoreChart", coreCategories, [
+      { name: "Open Water", color: COLORS.navy, values: [35.7, 82.1, 47.6, 46.4, 27.4, 50.0] },
+      { name: "非 Open Water", color: COLORS.orange, values: [13.6, 50.5, 27.2, 8.7, 2.9, 16.5] }
+    ], { max: 100, height: 380, labelThreshold: 1 });
+
+    const painCats = ["安全/应急", "体力/疲劳", "方向/路线", "拍摄/记录", "装备负担", "训练/数据"];
+    renderHorizontalGrouped("painCategoryChart", painCats, [
+      { name: "全样本", color: COLORS.blue, values: [63.1, 28.9, 21.9, 21.4, 10.2, 9.6] },
+      { name: "Open Water", color: COLORS.navy, values: [76.2, 27.4, 34.5, 34.5, 13.1, 16.7] },
+      { name: "非 Open Water", color: COLORS.orange, values: [52.4, 30.1, 11.7, 10.7, 7.8, 3.9] }
+    ], { max: 85, height: 430, left: 112 });
+
+    renderHorizontalSingle("no1OverallChart", [
+      { label: "安全/应急", value: 38.9, color: COLORS.navy },
+      { label: "方向/路线", value: 17.8, color: COLORS.blue },
+      { label: "孤独/无聊", value: 11.1, color: COLORS.green },
+      { label: "体力/疲劳", value: 10.0, color: COLORS.gray },
+      { label: "拍摄/记录", value: 7.8, color: COLORS.orange },
+      { label: "训练/数据", value: 3.3, color: COLORS.gray },
+      { label: "装备负担", value: 2.2, color: COLORS.gray }
+    ], { max: 45, height: 344, left: 112 });
+
+    renderHorizontalGrouped("no1GroupChart", ["安全/应急", "方向/路线", "孤独/无聊", "体力/疲劳", "拍摄/记录", "训练/数据", "装备负担"], [
+      { name: "Open Water", color: COLORS.navy, values: [38.1, 26.2, 9.5, 7.1, 11.9, 4.8, 0.0] },
+      { name: "非 Open Water", color: COLORS.orange, values: [39.6, 10.4, 12.5, 12.5, 4.2, 2.1, 4.2] }
+    ], { max: 45, height: 344, left: 112 });
+
+    renderGroupedVertical("trialDistributionChart", ["0", "1", "2", "3", "4", "5"], [
+      { name: "Open Water", color: COLORS.navy, values: [6, 7, 10, 21, 17, 23] },
+      { name: "非 Open Water", color: COLORS.orange, values: [21, 12, 17, 25, 13, 15] }
+    ], {
+      max: 30,
+      height: 310,
+      labelThreshold: 0,
+      ticks: [0, 10, 20, 30],
+      tickFormatter: v => String(v),
+      valueFormatter: v => String(v)
+    });
+
+    renderGroupedVertical("priceDistributionChart", ["<$199", "$199-299", "$300-499", "$500-799", "$800+", "Not sure"], [
+      { name: "Open Water", color: COLORS.navy, values: [26.2, 16.7, 19.0, 11.9, 15.4, 10.7] },
+      { name: "非 Open Water", color: COLORS.orange, values: [46.6, 14.6, 5.8, 2.9, 0.0, 30.1] }
+    ], { max: 60, height: 310, labelThreshold: 1 });
+
+    renderScatter("painScatterChart", [
+      { label: "训练/数据", n: 18, trial: 4.06, price300: 61.1, color: COLORS.green },
+      { label: "方向/路线", n: 41, trial: 3.73, price300: 53.7, color: COLORS.navy },
+      { label: "拍摄/记录", n: 40, trial: 3.58, price300: 55.0, color: COLORS.blue },
+      { label: "安全/应急", n: 118, trial: 3.11, price300: 32.2, color: COLORS.orange },
+      { label: "体力/疲劳", n: 54, trial: 3.11, price300: 14.8, color: COLORS.gray },
+      { label: "装备负担", n: 19, trial: 2.79, price300: 15.8, color: COLORS.red }
+    ]);
+  </script>
+</body>
+</html>

@@ -12,6 +12,8 @@ venv/
 *.log
 *.tmp
 *.temp
+.~*
+~$*
 .codex-*/
 
 # Local Vercel config and generated deploy output
